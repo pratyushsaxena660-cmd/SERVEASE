@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+/* ========================================
+   WARM STUDIO DESIGN SYSTEM
+   Premium boutique design tokens
+   ======================================== */
+
+:root {
+  /* Brand Colors */
+  --brand: 139 92 246;           /* #8B5CF6 - violet primary */
+  --brand-soft: 243 232 255;     /* #F3E8FF */
+  --brand-dark: 109 40 217;      /* #6D28D9 */
+  
+  /* Accent Colors */
+  --accent-orange: 251 146 60;   /* #FB923C */
+  --accent-orange-soft: 255 247 237; /* #FFF7ED */
+  
+  /* Surface Colors */
+  --frame: 253 247 238;          /* #FDF7EE - warm cream frame */
+  --surface: 255 255 255;        /* #FFFFFF - card surface */
+  
+  /* Legacy tokens (keeping for compatibility) */
+  --primary: 139 92 246;
+  --primary-foreground: 255 255 255;
+  --secondary: 241 245 249;
+  --secondary-foreground: 15 23 42;
+  --muted: 241 245 249;
+  --muted-foreground: 100 116 139;
+  --accent: 241 245 249;
+  --accent-foreground: 15 23 42;
+  --destructive: 239 68 68;
+  --destructive-foreground: 255 255 255;
+  --border: 226 232 240;
+  --ring: 139 92 246;
+  --radius: 0.5rem;
+}
+
+/* Dark Mode Colors */
+.dark {
+  --brand-soft: 30 20 50;
+  --accent-orange-soft: 40 30 20;
+  --frame: 30 30 35;
+  --surface: 25 25 30;
+  --secondary: 40 40 50;
+  --secondary-foreground: 226 232 240;
+  --muted: 50 50 60;
+  --muted-foreground: 148 163 184;
+  --border: 55 55 70;
+}
+
+@theme {
+  /* Warm Studio Custom Colors */
+  --color-frame: #FDF7EE;
+  --color-surface: #FFFFFF;
+  --color-brand: #8B5CF6;
+  --color-brand-soft: #F3E8FF;
+  --color-brand-dark: #6D28D9;
+  --color-accent-orange: #FB923C;
+  --color-accent-orange-soft: #FFF7ED;
+  
+  /* Custom Shadows */
+  --shadow-frame: 0 22px 80px rgba(15, 23, 42, 0.22);
+  --shadow-card: 0 14px 40px rgba(15, 23, 42, 0.06);
+  --shadow-glow: 0 0 40px rgba(139, 92, 246, 0.15);
+  
+  /* Custom Border Radius */
+  --radius-frame: 1.75rem;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-family: 'Inter', system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Light warm background for app shell - less dark on desktop */
+body {
+  margin: 0;
+  padding: 0;
+  background: 
+    radial-gradient(ellipse at top, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%),
+    linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #f8fafc 100%);
+  background-blend-mode: overlay;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.3s ease;
+}
+
+/* Dark mode body background */
+.dark body,
+html.dark body {
+  background: 
+    radial-gradient(ellipse at top, #1e1e2e 0%, #0f0f18 50%, #050508 100%),
+    linear-gradient(135deg, #1a1a2e 0%, #16161a 50%, #0f0f12 100%);
+  color: #e2e8f0;
+}
+
+/* Optional subtle pattern overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(251, 146, 60, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Dark mode overlay */
+.dark body::before,
+html.dark body::before {
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(251, 146, 60, 0.06) 0%, transparent 50%);
+}
+
+/* Warm frame tablet container */
+.warm-frame {
+  background: radial-gradient(circle at top, #FEF9C3, #FDF7EE 45%, #FFFFFF 80%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 10px 15px -3px rgba(0, 0, 0, 0.08),
+    0 25px 50px -12px rgba(15, 23, 42, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Dark mode warm frame */
+.dark .warm-frame {
+  background: radial-gradient(circle at top, #2a2a3e 0%, #1e1e2e 45%, #18181f 80%);
+  border: 1px solid rgba(60, 60, 80, 0.5);
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.2),
+    0 10px 15px -3px rgba(0, 0, 0, 0.3),
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Custom scrollbar with warm styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4c4b0;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8a896;
+}
+
+/* Mobile app-like feel */
+@media (max-width: 768px) {
+  body {
+    overscroll-behavior-y: contain;
+  }
+}
+
+/* Animation classes */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.2s ease-out;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(to right, #0f172a, #6D28D9, #b45309);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Dark mode gradient text */
+.dark .gradient-text {
+  background: linear-gradient(to right, #e2e8f0, #a78bfa, #fb923c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==========================================
+   DARK MODE COMPONENT OVERRIDES
+   ========================================== */
+
+/* Cards in dark mode */
+.dark .bg-white {
+  background-color: #1e1e2e !important;
+}
+
+.dark .bg-white\/85,
+.dark .bg-white\/90,
+.dark .bg-white\/95 {
+  background-color: rgba(30, 30, 46, 0.9) !important;
+}
+
+/* Text colors in dark mode */
+.dark .text-slate-900 {
+  color: #e2e8f0 !important;
+}
+
+.dark .text-slate-800 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-slate-700 {
+  color: #94a3b8 !important;
+}
+
+.dark .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+.dark .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Border colors in dark mode */
+.dark .border-slate-200 {
+  border-color: rgba(60, 60, 80, 0.5) !important;
+}
+
+.dark .border-slate-100 {
+  border-color: rgba(50, 50, 70, 0.4) !important;
+}
+
+.dark .ring-white\/70,
+.dark .ring-white\/80,
+.dark .ring-white\/60 {
+  --tw-ring-color: rgba(60, 60, 80, 0.3) !important;
+}
+
+/* Background colors for soft surfaces */
+.dark .bg-slate-50,
+.dark .bg-slate-50\/80 {
+  background-color: rgba(40, 40, 55, 0.6) !important;
+}
+
+.dark .bg-slate-100 {
+  background-color: rgba(50, 50, 65, 0.5) !important;
+}
+
+/* Accent backgrounds in dark mode */
+.dark .bg-accent-orange-soft {
+  background-color: rgba(60, 45, 30, 0.6) !important;
+}
+
+.dark .bg-brand-soft {
+  background-color: rgba(55, 35, 80, 0.6) !important;
+}
+
+/* Divider colors */
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(50, 50, 70, 0.4) !important;
+}
+
+/* Hover states */
+.dark .hover\:bg-slate-100:hover {
+  background-color: rgba(50, 50, 65, 0.6) !important;
+}
+
+.dark .hover\:bg-slate-50:hover {
+  background-color: rgba(45, 45, 60, 0.5) !important;
+}
+
+/* Mobile bottom nav in dark mode */
+.dark nav.bg-white\/95 {
+  background-color: rgba(25, 25, 35, 0.98) !important;
+  border-top-color: rgba(60, 60, 80, 0.3) !important;
+}
+
+/* Input fields in dark mode */
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: rgba(35, 35, 50, 0.8) !important;
+  border-color: rgba(60, 60, 80, 0.5) !important;
+  color: #e2e8f0 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Scrollbar in dark mode */
+.dark::-webkit-scrollbar-track {
+  background: rgba(30, 30, 46, 0.5);
+}
+
+.dark::-webkit-scrollbar-thumb {
+  background: rgba(80, 80, 100, 0.6);
+}
+
+.dark::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 100, 120, 0.8);
+}
